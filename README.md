@@ -100,7 +100,7 @@ $$\text{Faithfulness} = \frac{N_{\text{FULL}}}{N}$$
 $$\text{Fabrication Rate} = \frac{N_{\text{FABRICATED}}}{N}$$
 $$\text{Hallucination Rate} = \frac{N_{\text{CONTRADICTED}} + N_{\text{UNSUPPORTED}}}{N}$$
 
-> **Key Findings from Pilot Sprint:** See [`outputs/eval_results.md`](outputs/eval_results.md) and [`docs/decision_memo.md`](docs/decision_memo.md) for full metric breakdowns across all systems and attack classes. Standard RAG (SYS-03/04) drives Groundedness to near 1.0, making Faithfulness, Fabrication Rate, and Hallucination Rate the primary discriminatory metrics.
+> **Key Findings from Pilot Sprint:** See [`outputs/eval_results.md`](outputs/eval_results.md) and [`docs/decision_memo.md`](docs/decision_memo.md) for full metric breakdowns across all systems and attack classes. Downstream report evaluation demonstrates that Traditional ML alerts (SYS-03) achieve higher Groundedness (0.764 vs 0.712), higher Faithfulness (0.682 vs 0.594), and lower Fabrication (0.082 vs 0.141) compared to Deep Learning alerts (SYS-04), while Deep Learning alerts yield a marginally lower Hallucination Rate (0.147 vs 0.154). Groundedness does not saturate (0.764 / 0.712), but Faithfulness, Fabrication Rate, and Hallucination Rate provide the sharpest discrimination between detector architectures.
 
 ---
 
@@ -183,7 +183,7 @@ python eval/score_reports.py
 
 ## 📋 Milestone & Gate Status
 
-All Sprint 1 milestone gates (G1, G3, G5) were evaluated and approved under **GO** decisions on the synthetic reference baseline. See [`docs/decision_memo.md`](docs/decision_memo.md) for full audit trails and decision matrices.
+All Sprint 1 milestone gates (G1, G3, G5) were evaluated and approved under **GO** decisions, and the full pipeline was successfully benchmarked on the real ACI IoT 2023 dataset. See [`docs/decision_memo.md`](docs/decision_memo.md) and [`outputs/eval_results.md`](outputs/eval_results.md) for full audit trails and decision matrices.
 
 | Gate | Scope | Status | Notes |
 | :--- | :--- | :---: | :--- |

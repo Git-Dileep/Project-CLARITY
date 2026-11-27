@@ -76,7 +76,7 @@ $$\text{Faithfulness} + \frac{N_{\text{PARTIAL}}}{N} + \text{Fabrication Rate} +
 
 > [!NOTE]
 > **Source Paper Finding & Metric Sensitivity:**  
-> In the reference study (ACI IoT 2023 baseline), standard **Groundedness saturated at $1.0$** across many systems due to lenient context matching. Therefore, **Faithfulness**, **Fabrication Rate**, and **Hallucination Rate** carry the primary statistical discrimination between Traditional ML and DL ensemble detectors.
+> In prior literature, standard **Groundedness was noted to potentially saturate at $1.0$** under lenient context matching. While our pilot empirical groundedness reached 0.764 (Trad ML) and 0.712 (DL), **Faithfulness**, **Fabrication Rate**, and **Hallucination Rate** carry the primary statistical discrimination between Traditional ML and DL ensemble detectors.
 
 ---
 

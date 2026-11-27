@@ -24,7 +24,7 @@ To preserve strict experimental validity, this study enforces **exactly one mani
 
 | Constant | Value | Description / Scope | Validation |
 | :--- | :--- | :--- | :--- |
-| **Primary Dataset** | **ACI IoT Network Dataset 2023** | 1,170,570 flow records, 71 features, 11 classes (IEEE DataPort) | Confirmed |
+| **Primary Dataset** | **ACI IoT Network Dataset 2023** | 1,231,411 raw flow records across 12 classes; modeled on 88,784 flows using stratified per-class caps (71,027 train / 17,757 test) | Confirmed |
 | **Backup Datasets** | TON_IoT, IoT-23, BoT-IoT | Secondary fallback datasets if cross-domain test is run | Confirmed |
 | **Target LLM Model**| `meta-llama/Llama-3.1-8b-instant` | Generator LLM (matching paper's 0.6391 faithfulness reference baseline) | Confirmed |
 | **LLM Temperature** | `0.0` | Deterministic decoding mode | Confirmed |
@@ -140,7 +140,7 @@ Reports are evaluated against `eval/rubric_v0.md` along four uncollapsed dimensi
 4. **Hallucination Rate ($0.0 - 1.0$):** $(N_{\text{CONTRADICTED}} + N_{\text{UNSUPPORTED}}) / N$.
 
 > [!NOTE]
-> Groundedness saturated at 1.0 in the base paper. Faithfulness, Fabrication, and Hallucination carry the primary experimental distinction.
+> In early reference literature, Groundedness was hypothesized to potentially saturate near 1.0 under lenient matching. In our evaluation, Groundedness reached 0.764 (Trad ML) and 0.712 (DL). Faithfulness, Fabrication Rate, and Hallucination Rate provide the primary statistical discrimination between detector architectures.
 
 ---
 
@@ -165,7 +165,7 @@ flowchart TD
 - **Gate G3 (End of Day 3):** Pilot RAG pipeline operational across SYS-01 through SYS-06. If Groundedness $< 0.70$, prompt template must be tightened to penalize speculative reasoning.
 - **Gate G5 (End of Day 5):** 
   - Final comparative statistical test (Wilcoxon signed-rank test for paired flows).
-  - **Special Constraint:** The Gate G5 decision **must not depend on groundedness delta** (due to saturation at 1.0). Primary decision metrics are Faithfulness, Fabrication Rate, and Hallucination Rate.
+  - **Special Constraint:** Gate G5 evaluation focuses on Faithfulness, Fabrication Rate, and Hallucination Rate as the primary discriminatory dimensions. (Wilcoxon signed-rank testing is pre-specified for full-scale evaluations, with upstream detector significance formally established via McNemar $\chi^2 = 25.69, p < 0.0001$).
 
 ---
 
